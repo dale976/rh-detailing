@@ -1,7 +1,21 @@
 import { useEffect, useState } from 'react';
 
+import { useLocation } from 'react-router-dom';
+
 const key = 'rh-ads-consent';
 let loaded = false;
+let lastPath;
+
+function trackPageView() {
+  const { pathname, href } = window.location;
+  if (!loaded || pathname === lastPath || pathname === '/about-us') return;
+  lastPath = pathname;
+  window.gtag('event', 'page_view', {
+    send_to: document.querySelector('meta[name="google-ads-id"]').content,
+    page_location: href,
+    page_title: document.title,
+  });
+}
 
 function setTracking(allowed) {
   const enabledInDev =
@@ -24,6 +38,7 @@ function setTracking(allowed) {
   };
   if (!allowed) {
     gtag('consent', 'update', denied);
+    loaded = false;
     location.reload();
     return;
   }
@@ -32,7 +47,8 @@ function setTracking(allowed) {
   gtag('consent', 'default', denied);
   gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
   gtag('js', new Date());
-  gtag('config', id);
+  gtag('config', id, { send_page_view: false });
+  trackPageView();
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -40,6 +56,9 @@ function setTracking(allowed) {
 }
 
 export default function CookieSettings() {
+  const { pathname } = useLocation();
+  useEffect(trackPageView, [pathname]);
+
   const [open, setOpen] = useState(false);
   useEffect(() => {
     function restore() {
