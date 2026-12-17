@@ -4,11 +4,13 @@ const key = 'rh-ads-consent';
 let loaded = false;
 
 function setTracking(allowed) {
-  if (
-    allowed === loaded ||
-    !['www.rhdetailing.co.uk', 'rhdetailing.co.uk'].includes(location.hostname)
-  )
-    return;
+  const enabledInDev =
+    import.meta.env.DEV && import.meta.env.VITE_ENABLE_GOOGLE_ADS === 'true';
+  const productionHost = [
+    'www.rhdetailing.co.uk',
+    'rhdetailing.co.uk',
+  ].includes(location.hostname);
+  if (allowed === loaded || (!productionHost && !enabledInDev)) return;
   const id = document.querySelector('meta[name="google-ads-id"]').content;
   window.dataLayer ||= [];
   function gtag() {
