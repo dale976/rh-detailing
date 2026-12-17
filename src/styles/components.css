@@ -1489,3 +1489,40 @@
     opacity: 0.8;
   }
 }
+
+.cookie-settings {
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.ads-choice {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1rem;
+  background: #10110f;
+  border: 1px solid var(--color-gold);
+  color: white;
+  line-height: 1.5;
+  max-height: 80vh;
+  overflow: auto;
+}
+.ads-choice a,
+.cookie-settings:hover {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+.ads-choice button {
+  margin: 0.75rem 0.5rem 0 0;
+  padding: 0.6rem 1rem;
+  background: var(--color-gold);
+  color: #10110f;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}

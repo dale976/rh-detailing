@@ -62,6 +62,18 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
+        <h2 id="advertising">Advertising cookies</h2>
+        <p>
+          With your consent, Google Ads uses cookies and receives information
+          such as your IP address, page URL and ad click identifiers to measure
+          advertising performance. We keep your choice in local storage on this
+          browser until you change it or clear site data. You can withdraw
+          consent through Cookie settings in the footer. Learn{' '}
+          <a href="https://policies.google.com/technologies/partner-sites">
+            how Google uses this data
+          </a>
+          .
+        </p>
         <h2>Contact</h2>
         <p>
           For questions about your enquiry or to request access to, correction

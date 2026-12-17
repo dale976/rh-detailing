@@ -1,3 +1,4 @@
+import CookieSettings from './CookieSettings.jsx';
 import { Link } from 'react-router-dom';
 import { business, navigation } from '../content/business.js';
 import logo from '../assets/rh-detailing-wordmark.png';
@@ -27,6 +28,7 @@ export default function SiteFooter() {
             ))}
             <Link to="/t-c-s">Terms & conditions</Link>
             <Link to="/privacy">Privacy notice</Link>
+            <CookieSettings />
           </nav>
         </div>
         <div className="footer-contact">
